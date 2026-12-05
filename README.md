@@ -18,6 +18,16 @@ npm run build    # 產製 dist/
 npm run preview  # 預覽正式版
 ```
 
+## 部署（GitHub Pages）
+
+網址：**https://matt992.github.io/myweb/**，每次 push 到 `main` 自動部署。
+
+設定（Settings → Pages → Build and deployment → Source）必須選 **「GitHub Actions」**——
+選「Deploy from a branch」會發布原始碼根目錄，導致空白頁。
+
+手動重新部署：**Actions → Deploy to GitHub Pages → Run workflow → Run**，
+完成後開啟網址；若看到舊畫面請 ⌘⇧R 強制刷新（快取最長 10 分鐘）。
+
 ## 檔案結構
 
 ```
