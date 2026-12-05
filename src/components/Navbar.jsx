@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import PrimaryButton from './PrimaryButton'
+import GitHubMark, { GITHUB_URL } from './GitHubMark'
 
 const navLinks = [
   { href: '#services', label: '服務特色' },
@@ -115,7 +116,20 @@ export default function Navbar() {
             ))}
           </ul>
 
-          <div className="hidden md:block">
+          <div className="hidden items-center gap-3 md:flex">
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub 專案原始碼（另開新視窗）"
+              className={`grid h-10 w-10 place-items-center rounded-full border transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A85334] ${
+                scrolled
+                  ? 'border-[#2E2A26]/15 text-[#2E2A26] hover:border-[#2E2A26]/40 hover:bg-white'
+                  : 'border-white/25 text-[#F6F1EA] hover:bg-white/10 hover:text-white'
+              }`}
+            >
+              <GitHubMark className="h-5 w-5" />
+            </a>
             <PrimaryButton
               href="#register"
               variant={scrolled ? 'ink' : 'light'}
@@ -192,6 +206,15 @@ export default function Navbar() {
           >
             立即報名課程
           </PrimaryButton>
+          <a
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 flex items-center justify-center gap-2 text-sm font-medium text-[#6B665F] transition-colors duration-200 hover:text-[#A85334] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A85334]"
+          >
+            <GitHubMark className="h-4 w-4" />
+            GitHub 專案原始碼
+          </a>
         </div>
       </header>
     </div>

@@ -1,4 +1,5 @@
 import PrimaryButton from './PrimaryButton'
+import GitHubMark, { GITHUB_URL } from './GitHubMark'
 
 const serifFont = "font-['Fraunces','Noto_Serif_TC','PingFang_TC',serif]"
 
@@ -126,9 +127,22 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-sm text-[#F6F1EA]/65 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-6 text-sm text-[#F6F1EA]/65 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>© 2026 S-Class. 版權所有。</p>
-          <p>為學校而生的共享行事曆</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 font-medium text-[#F6F1EA]/80 transition-colors duration-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DFA07E]"
+            >
+              <GitHubMark className="h-4 w-4" />
+              GitHub
+              <span aria-hidden="true" className="text-[#DFA07E]">↗</span>
+            </a>
+            <span aria-hidden="true" className="hidden h-4 w-px bg-white/20 sm:block" />
+            <p>為學校而生的共享行事曆</p>
+          </div>
         </div>
       </div>
     </footer>
