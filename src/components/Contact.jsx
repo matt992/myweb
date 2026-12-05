@@ -2,7 +2,7 @@ import { useState } from 'react'
 import PrimaryButton from './PrimaryButton'
 import Reveal from './Reveal'
 
-const headingFont = "font-['Inter','PingFang_TC','Microsoft_JhengHei',sans-serif]"
+const serifFont = "font-['Fraunces','Noto_Serif_TC','PingFang_TC',serif]"
 
 const inputClasses =
   'w-full rounded-xl border border-[#6B665F] bg-white px-4 py-3 text-[15px] text-[#2E2A26] placeholder:text-[#6B665F] transition-all duration-200 focus:border-[#A85334] focus:shadow-[0_0_0_4px_rgba(201,111,74,0.16)] focus:outline-none'
@@ -82,25 +82,26 @@ export default function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="scroll-mt-24 bg-[#F6F1EA] py-20 sm:py-24"
+      className="scroll-mt-28 bg-[#F6F1EA] py-20 sm:py-28"
     >
-      <div id="register" className="mx-auto max-w-6xl scroll-mt-24 px-5 sm:px-8">
+      <div id="register" className="mx-auto max-w-6xl scroll-mt-28 px-5 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <Reveal className="flex flex-col gap-7">
             <div>
-              <p className="inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.18em] text-[#6B665F] sm:text-sm">
-                <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#C96F4A]" />
+              <p className="inline-flex items-center gap-2.5 rounded-full border border-[#2E2A26]/10 bg-white px-4 py-1.5 text-[11px] font-semibold tracking-[0.18em] text-[#2E2A26] shadow-sm sm:text-xs">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#C96F4A]" />
                 開始使用
               </p>
               <h2
                 id="contact-heading"
-                className={`mt-4 text-3xl font-bold leading-[1.25] tracking-tight text-[#2E2A26] sm:text-4xl ${headingFont}`}
+                className={`mt-5 text-3xl font-semibold leading-[1.3] tracking-tight text-[#2E2A26] sm:text-4xl ${serifFont}`}
               >
                 立即報名課程，
-                <br />
-                或預約校園示範
+                <span className="mt-1 block italic text-[#C96F4A]">
+                  或預約校園示範。
+                </span>
               </h2>
-              <p className="mt-4 max-w-md text-base leading-relaxed text-[#6B665F] sm:text-lg">
+              <p className="mt-5 max-w-md text-base leading-relaxed text-[#6B665F] sm:text-lg">
                 填寫右側表單，S-Class
                 團隊會在一個工作日內與您聯繫，依學校規模安排適合的導入方式。
               </p>
@@ -109,7 +110,7 @@ export default function Contact() {
             <ul className="flex flex-col gap-4">
               {contactItems.map((item) => (
                 <li key={item.label} className="flex items-center gap-4">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white text-[#A85334] shadow-sm">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#5E2A22] text-[#DFA07E]">
                     {item.icon}
                   </span>
                   <div>
@@ -161,7 +162,7 @@ export default function Contact() {
                 </div>
               </div>
 
-              <form onSubmit={handleSubmit} noValidate={false} className="flex flex-col gap-5">
+              <form onSubmit={handleSubmit} className="flex flex-col gap-5">
                 <div className="grid gap-5 sm:grid-cols-2">
                   <Field id="school" label="學校名稱" required>
                     <input
@@ -305,7 +306,7 @@ export default function Contact() {
                   </span>
                 </label>
 
-                <PrimaryButton type="submit" variant="accent" size="lg" className="w-full sm:w-auto">
+                <PrimaryButton type="submit" variant="ink" size="lg" className="w-full sm:w-auto">
                   立即報名課程
                 </PrimaryButton>
                 <p className="text-xs text-[#6B665F]">

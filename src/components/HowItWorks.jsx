@@ -1,7 +1,7 @@
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
 
-const headingFont = "font-['Inter','PingFang_TC','Microsoft_JhengHei',sans-serif]"
+const serifFont = "font-['Fraunces','Noto_Serif_TC','PingFang_TC',serif]"
 
 const steps = [
   {
@@ -23,13 +23,14 @@ export default function HowItWorks() {
     <section
       id="how"
       aria-labelledby="how-heading"
-      className="scroll-mt-24 bg-white py-20 sm:py-24"
+      className="scroll-mt-28 bg-[#F6F1EA] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div id="how-heading">
           <SectionHeading
             eyebrow="運作方式"
-            title="三個步驟，本學期就能上線"
+            title="三個步驟，"
+            accent="本學期就能上線。"
             description="不需要資訊部門長時間備援，依循既有校曆，當週就能邀請師生加入。"
           />
         </div>
@@ -37,15 +38,15 @@ export default function HowItWorks() {
         <ol className="mt-14 grid gap-10 md:mt-16 md:grid-cols-3 md:gap-8">
           {steps.map((step, index) => (
             <li key={step.title}>
-              <Reveal delay={index * 100} className="relative">
+              <Reveal delay={index * 100} className="relative border-t border-[#2E2A26]/15 pt-7">
                 <span
                   aria-hidden="true"
-                  className={`grid h-12 w-12 place-items-center rounded-full bg-[#2E2A26] text-base font-bold text-[#F6F1EA] ${headingFont}`}
+                  className={`absolute -top-5 left-0 grid h-10 w-10 place-items-center rounded-full bg-[#5E2A22] text-base font-semibold text-[#F6F1EA] ${serifFont}`}
                 >
                   {index + 1}
                 </span>
                 <h3
-                  className={`mt-5 text-lg font-bold text-[#2E2A26] ${headingFont}`}
+                  className={`text-xl font-semibold text-[#2E2A26] ${serifFont}`}
                 >
                   {step.title}
                 </h3>
@@ -58,9 +59,9 @@ export default function HowItWorks() {
         </ol>
 
         <Reveal delay={120}>
-          <figure className="mt-16 rounded-3xl border border-[#2E2A26]/10 bg-[#F6F1EA] p-7 sm:p-10">
+          <figure className="mt-16 rounded-3xl border border-[#2E2A26]/10 bg-white p-7 sm:p-10">
             <blockquote
-              className={`text-lg font-medium leading-relaxed text-[#2E2A26] sm:text-xl ${headingFont}`}
+              className={`text-lg font-medium leading-relaxed text-[#2E2A26] sm:text-2xl ${serifFont}`}
             >
               「過去用紙本和群組公告，常常有人漏接活動。導入 S-Class
               之後，家長在手機上就能看到所有日期，報名名單也自動整理好。」
@@ -68,7 +69,7 @@ export default function HowItWorks() {
             <figcaption className="mt-6 flex items-center gap-3.5">
               <span
                 aria-hidden="true"
-                className={`grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#2E2A26] text-sm font-bold text-[#F6F1EA] ${headingFont}`}
+                className={`grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#5E2A22] text-sm font-semibold text-[#F6F1EA] ${serifFont}`}
               >
                 林
               </span>
@@ -76,9 +77,7 @@ export default function HowItWorks() {
                 <p className="text-sm font-semibold text-[#2E2A26]">
                   林怡君 主任
                 </p>
-                <p className="text-sm text-[#6B665F]">
-                  教務處 · 明德國中
-                </p>
+                <p className="text-sm text-[#6B665F]">教務處 · 明德國中</p>
               </div>
             </figcaption>
           </figure>

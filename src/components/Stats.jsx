@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-const headingFont = "font-['Inter','PingFang_TC','Microsoft_JhengHei',sans-serif]"
+const serifFont = "font-['Fraunces','Noto_Serif_TC','PingFang_TC',serif]"
 
 const stats = [
   { value: 128, decimals: 0, suffix: '', label: '所合作學校', note: '涵蓋國中小與高中職' },
@@ -68,7 +68,7 @@ function StatItem({ stat }) {
       className="flex flex-col items-center px-2 text-center lg:border-l lg:border-[#2E2A26]/10 lg:first:border-l-0"
     >
       <p
-        className={`text-[2.25rem] font-extrabold leading-none tracking-tight text-[#C96F4A] tabular-nums sm:text-5xl ${headingFont}`}
+        className={`text-[2.5rem] font-semibold leading-none tracking-tight text-[#C96F4A] tabular-nums sm:text-5xl lg:text-[3.25rem] ${serifFont}`}
       >
         <span aria-hidden="true">
           {formatValue(value, stat.decimals)}
@@ -86,7 +86,11 @@ function StatItem({ stat }) {
 
 export default function Stats() {
   return (
-    <section id="stats" aria-labelledby="stats-heading" className="scroll-mt-24 bg-white py-16 sm:py-20">
+    <section
+      id="stats"
+      aria-labelledby="stats-heading"
+      className="scroll-mt-28 bg-white py-16 sm:py-20"
+    >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <h2 id="stats-heading" className="sr-only">
           成效數據

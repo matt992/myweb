@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 
-const headingFont = "font-['Inter','PingFang_TC','Microsoft_JhengHei',sans-serif]"
+const serifFont = "font-['Fraunces','Noto_Serif_TC','PingFang_TC',serif]"
 
 const WEEKDAYS = ['日', '一', '二', '三', '四', '五', '六']
 const WEEKDAYS_MON_FIRST = ['一', '二', '三', '四', '五', '六', '日']
@@ -56,7 +56,7 @@ const EVENTS_BY_DAY = EVENTS.reduce((map, event) => {
 function TodayBadge({ children }) {
   return (
     <span
-      className={`grid h-5 w-5 place-items-center rounded-full bg-[#2E2A26] text-[10px] font-bold text-[#F6F1EA] ${headingFont}`}
+      className={`grid h-5 w-5 place-items-center rounded-full bg-[#2E2A26] text-[10px] font-bold text-[#F6F1EA] ${serifFont}`}
     >
       {children}
     </span>
@@ -171,7 +171,7 @@ function DayView({ cursor }) {
   return (
     <div className="bg-white p-3">
       <div className="flex items-baseline justify-between border-b border-[#2E2A26]/10 pb-2">
-        <p className={`text-sm font-bold text-[#2E2A26] ${headingFont}`}>
+        <p className={`text-sm font-bold text-[#2E2A26] ${serifFont}`}>
           {cursor.getMonth() + 1} 月 {cursor.getDate()} 日（{WEEKDAYS[cursor.getDay()]}）
         </p>
         <p className="text-[11px] text-[#6B665F]">{dayEvents.length} 個行程</p>
@@ -247,7 +247,7 @@ export default function CalendarMock() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6B665F]">
             Share Calendar
           </p>
-          <h2 className={`mt-1.5 text-lg font-bold text-[#2E2A26] ${headingFont}`}>
+          <h2 className={`mt-1.5 text-lg font-bold text-[#2E2A26] ${serifFont}`}>
             S-Class 校園行事曆
           </h2>
         </div>
@@ -289,7 +289,7 @@ export default function CalendarMock() {
               <path d="M9 6l6 6-6 6" />
             </svg>
           </button>
-          <p className={`ml-1.5 text-sm font-bold tracking-tight text-[#2E2A26] sm:text-base ${headingFont}`}>
+          <p className={`ml-1.5 text-sm font-bold tracking-tight text-[#2E2A26] sm:text-base ${serifFont}`}>
             {rangeLabel}
           </p>
         </div>

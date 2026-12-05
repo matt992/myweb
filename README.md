@@ -6,8 +6,8 @@ Apple 風格極簡設計的單頁網站，以 React（函式元件 + Hooks）撰
 
 - React 19 + Vite 6
 - Tailwind CSS 4（`@tailwindcss/vite` 插件）
-- Google Fonts：Inter（標題）／ Manrope（內文）
-- 色彩：`#F6F1EA`（主色）· `#C96F4A`（強調）· `#2E2A26`（文字／深色區塊）
+- Google Fonts：Fraunces + Noto Serif TC（標題）／ Manrope（內文）
+- 色彩：奶油 `#F6F1EA` · 赤陶 `#C96F4A` · 墨色 `#2E2A26` · 酒紅 `#4A201A`／`#5E2A22`（設計參考 Avelae Wellness 風格）
 
 ## 執行
 

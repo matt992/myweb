@@ -1,3 +1,4 @@
 node_modules/
 dist/
 debug-shots/
+.DS_Store

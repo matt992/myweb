@@ -120,12 +120,16 @@ await page.reload({ waitUntil: 'load' })
 await page.waitForLoadState('networkidle').catch(() => {})
 await page.waitForTimeout(1500)
 await page.keyboard.press('Tab') // skip link is first focusable
+await page.waitForTimeout(600)
 const firstFocus = await page.evaluate(() => document.activeElement?.textContent?.trim())
 tally('First Tab hits skip link', firstFocus === '跳至主要內容', firstFocus)
 await page.keyboard.press('Enter')
 await page.waitForTimeout(400)
 const mainFocused = await page.evaluate(() => document.activeElement?.id)
 tally('Skip link jumps to #main', mainFocused === 'main', `focus id=${mainFocused}`)
+
+// let reveal transitions finish so axe samples final colors
+await page.waitForTimeout(1400)
 
 await new AxeBuilder({ page })
   .withTags(['wcag2a', 'wcag2aa'])
@@ -171,7 +175,7 @@ await menuBtn.click()
 const expandedBeforeNav = await menuBtn.getAttribute('aria-expanded')
 console.log(`  [mobile] menu expanded before nav click: ${expandedBeforeNav}`)
 await mpage.locator('#mobile-menu').getByRole('link', { name: '服務特色' }).click({ timeout: 15000 })
-await mpage.waitForTimeout(900)
+await mpage.waitForTimeout(1700)
 tally(
   'Menu link scrolls to section',
   await mpage.evaluate(() => window.scrollY > 200),
